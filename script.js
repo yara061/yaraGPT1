@@ -1,9 +1,9 @@
-// حط النصف الأول هون
+// حط النصف الأول من المفتاح هون
 const keyPart1 = "gsk_7ATF6gWvaNZCfswfSqNxWGdy";
 // حط النصف الثاني هون
 const keyPart2 = "b3FYkibCKLjnX0ZDYnY9j5EMy5jR";
 
-// الكود رح يدمجهم ويشيل أي مسافات بالغلط (trim)
+// الكود رح يدمجهم ويشيل أي مسافات بالغلط عشان ما يعطينا خطأ 401
 const apiKey = (keyPart1 + keyPart2).trim();
 
 const chatBox = document.getElementById("chatBox");
@@ -27,7 +27,8 @@ async function getAIResponse(userInput) {
                 "Authorization": `Bearer ${apiKey}`
             },
             body: JSON.stringify({
-                model: "llama3-8b-8192", // رجعناه للنموذج الأسرع والمضمون
+                // تم التحديث للنموذج الجديد الشغال
+                model: "llama-3.1-8b-instant", 
                 messages: [
                     { role: "system", content: "أنتِ يارا، فتاة ذكية وعفوية. ردي قصير وطبيعي وبسيط." },
                     { role: "user", content: userInput }
@@ -35,11 +36,10 @@ async function getAIResponse(userInput) {
             })
         });
 
-        // هون الإضافة السحرية: إذا صار خطأ 400 رح يطبع لك السبب الدقيق
         if (!response.ok) {
             const errorDetails = await response.json();
-            console.error("تفاصيل الخطأ من سيرفر Groq بالضبط:", errorDetails);
-            return "يارا زعلانة من السيرفر 🌸 (افتح الـ Console شوف الخطأ الأحمر الجديد)";
+            console.error("تفاصيل الخطأ:", errorDetails);
+            return "يارا زعلانة من السيرفر 🌸";
         }
 
         const data = await response.json();
